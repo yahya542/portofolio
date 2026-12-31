@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Yahya — Full Stack, SOC Analyst &amp; DevOps</title>
+<style>
+  /* =========================================================
+     1. TOKENS (Design Tokens: Warna, Tipografi, Radius, Ruang)
+     ========================================================= */
+  :root {
+    --bg: #050f19;
+    --surface: #0b1e30;
+    --surface-2: #102a42;
+    --sky: #ADD8E6;
+    --blue: #0077b6;
+    --cyan: #38bdf8;
+    --green: #4ade80;
+    --yellow: #facc15;
+    --accent: #F87B1B;
+    --accent-soft: #ffb067;
+    --text: #f1f7fc;
+    --muted: #93b2c7;
+    --border: rgba(173, 216, 230, 0.2);
+
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --container-max: 1160px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-pill: 999px;
+  }
+
+  /* =========================================================
+     2. LAYOUT (Reset, Struktur Grid & Responsivitas)
+     ========================================================= */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at 10% 6%, rgba(0, 119, 182, 0.42), transparent 34%),
+      radial-gradient(circle at 92% 10%, rgba(248, 123, 27, 0.26), transparent 30%),
+      radial-gradient(circle at 50% 96%, rgba(0, 119, 182, 0.22), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  section {
+    padding: 48px 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  .nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .dash-body {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .shot.featured {
+    grid-column: span 2;
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cert-grid,
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .bento-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .shot.featured {
+      grid-column: span 2;
+    }
+    .stack-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cert-grid,
+    .price-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dash-body,
+    .bento-grid,
+    .cert-grid,
+    .price-grid,
+    .stats {
+      grid-template-columns: 1fr;
+    }
+    .shot.featured {
+      grid-column: span 1;
+    }
+    .stack-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* =========================================================
+     3. COMPONENTS (Universal Image Input Slot & UX)
+     ========================================================= */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(5, 15, 25, 0.84);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(248, 123, 27, 0.28);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: background 0.18s, color 0.18s;
+  }
+
+  .nav-links a:hover {
+    background: rgba(248, 123, 27, 0.18);
+    color: #ffffff;
+  }
+
+  .hero {
+    padding: 50px 0 42px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(248, 123, 27, 0.55);
+    background: rgba(248, 123, 27, 0.14);
+    color: var(--accent-soft);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.3rem, 5vw, 3.35rem);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--sky);
+    margin-bottom: 24px;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 24px;
+    border-radius: 11px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.16s, border-color 0.16s;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-accent {
+    background: linear-gradient(135deg, var(--accent), #d9640b);
+    color: #ffffff;
+    box-shadow: 0 12px 26px rgba(248, 123, 27, 0.34);
+  }
+
+  .btn-ghost {
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--sky);
+  }
+
+  /* Komponen universal slot input gambar (klik / drag & drop) */
+  .media-slot {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .media-slot.dragover {
+    outline: 2px solid var(--cyan);
+    outline-offset: -2px;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.24);
+  }
+
+  .media-slot .slot-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    z-index: 2;
+  }
+
+  .media-slot.has-photo .slot-img {
+    display: block;
+  }
+
+  .media-slot.has-photo .slot-placeholder {
+    visibility: hidden;
+  }
+
+  .slot-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: rgba(248, 123, 27, 0.94);
+    color: #ffffff;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    transition: opacity 0.18s;
+  }
+
+  .slot-pill.mini {
+    bottom: 5px;
+    padding: 2px 7px;
+    font-size: 0.58rem;
+  }
+
+  .media-slot.has-photo .slot-pill {
+    opacity: 0;
+    background: rgba(5, 15, 25, 0.78);
+  }
+
+  .media-slot.has-photo:hover .slot-pill {
+    opacity: 1;
+  }
+
+  /* Kotak Statistik */
+  .stat {
+    background: rgba(11, 30, 48, 0.78);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    min-height: 92px;
+    text-align: center;
+  }
+
+  .stat .slot-placeholder {
+    padding: 16px 10px 26px;
+  }
+
+  .stat strong {
+    display: block;
+    font-size: 1.5rem;
+  }
+
+  .stat span {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Dashboard Awal + Slot Foto Wajah (Rasio 4:5) */
+  .dash-card {
+    background: linear-gradient(155deg, rgba(16, 42, 66, 0.96), rgba(5, 15, 25, 0.96));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 18px;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5);
+  }
+
+  .dash-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .win-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .dash-label {
+    margin-left: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .face-slot {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--accent);
+    background: linear-gradient(160deg, var(--surface-2), #071726);
+  }
+
+  .face-placeholder {
+    width: 100%;
+    height: 100%;
+    padding: 18px 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .face-placeholder svg {
+    width: 78%;
+    height: auto;
+  }
+
+  .dash-widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .widget {
+    flex: 1;
+    background: rgba(8, 23, 38, 0.9);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    min-height: 92px;
+  }
+
+  .widget .slot-placeholder {
+    height: 100%;
+    padding: 12px 14px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .widget.w-blue { border-color: rgba(0, 119, 182, 0.65); }
+  .widget.w-accent { border-color: rgba(248, 123, 27, 0.65); }
+
+  .widget small {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .widget strong {
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+
+  .dash-foot {
+    margin-top: 14px;
+    background: rgba(8, 23, 38, 0.9);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mini-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 30px;
+  }
+
+  .mini-bars span {
+    width: 12px;
+    border-radius: 4px;
+    display: block;
+  }
+
+  .dash-hint {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  /* Sections & Filter Murni CSS */
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .sec-head span {
+    display: block;
+    color: var(--accent-soft);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .sec-head h2 {
+    font-size: 1.95rem;
+    font-weight: 800;
+  }
+
+  .filter-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: rgba(11, 30, 48, 0.7);
+    color: var(--muted);
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #f-all:checked ~ .sec-head label[for="f-all"],
+  #f-soc-analyst:checked ~ .sec-head label[for="f-soc-analyst"],
+  #f-devops:checked ~ .sec-head label[for="f-devops"],
+  #f-fullstack:checked ~ .sec-head label[for="f-fullstack"] {
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  #f-soc-analyst:checked ~ .bento-grid .shot:not([data-cat="SOC Analyst"]),
+  #f-devops:checked ~ .bento-grid .shot:not([data-cat="devops"]),
+  #f-fullstack:checked ~ .bento-grid .shot:not([data-cat="fullstack"]) {
+    display: none;
+  }
+
+  .shot {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .shot:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  }
+
+  .shot-media {
+    height: 220px;
+  }
+
+  .shot.featured .shot-media {
+    height: 250px;
+  }
+
+  .shot-media .slot-placeholder,
+  .shot-media svg,
+  .cert-media .slot-placeholder,
+  .cert-media svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .shot-bar {
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .shot-bar h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .shot-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(173, 216, 230, 0.14);
+    color: var(--sky);
+    white-space: nowrap;
+  }
+
+  .preview-btn {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .preview-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-soft);
+  }
+
+  .stack-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    min-height: 106px;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--sky);
+  }
+
+  .stack-ph {
+    padding: 12px 10px 24px;
+  }
+
+  .stack-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    margin: 0 auto 7px;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--blue), #0f4c75);
+  }
+
+  .stack-tile.hot .stack-dot {
+    background: linear-gradient(135deg, var(--accent), #c2590a);
+  }
+
+  .cert {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .cert-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .cert-meta {
+    padding: 13px 14px;
+  }
+
+  .cert-meta h3 {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+
+  .cert-meta small {
+    color: var(--accent-soft);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  /* Price list disembunyikan secara default; buka dengan #pricing */
+  .pricing-hidden {
+    display: none;
+  }
+
+  .pricing-hidden:target {
+    display: block;
+  }
+
+  .price-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    min-height: 160px;
+  }
+
+  .price-box .slot-placeholder {
+    padding: 18px 18px 32px;
+  }
+
+  .price-box h3 {
+    font-size: 0.95rem;
+    color: var(--sky);
+    margin-bottom: 10px;
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .price-row:last-child {
+    border-bottom: none;
+  }
+
+  .price-row strong {
+    color: var(--accent-soft);
+  }
+
+  .contact-card {
+    background: linear-gradient(135deg, rgba(0, 119, 182, 0.36), rgba(248, 123, 27, 0.26));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .contact-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+  }
+
+  .contact-line {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--sky);
+  }
+
+  /* Lightbox Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(3, 10, 18, 0.82);
+    backdrop-filter: blur(8px);
+    display: none;
+    place-items: center;
+    padding: 20px;
+  }
+
+  .modal.open {
+    display: grid;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 680px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+  }
+
+  .modal-card svg,
+  .modal-card img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .modal-foot {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .site-footer {
+    text-align: center;
+    padding: 24px 16px 36px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#home" class="brand">
+      <span class="brand-mark">MY</span>
+      <span>Muhammad Yahya</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill">SOC Analyst • Full Stack • DevOps</span>
+      <h1 class="hero-title">Muhammad Yahya</h1>
+      <p class="hero-sub">Scalable Systems. Sharp Visuals.</p>
+      <div class="cta-row">
+        <a href="#work" class="btn btn-accent">Explore Work</a>
+        <a href="https://wa.me/6285184647793" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WhatsApp</a>
+      </div>
+      <div class="stats">
+        <label class="stat media-slot" for="stat-input-1" title="Klik atau seret gambar kotak statistik 1">
+          <input type="file" id="stat-input-1" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Statistik Projects">
+          <div class="slot-placeholder"><strong>9</strong><span>Projects</span></div>
+          <span class="slot-pill mini">FOTO</span>
+        </label>
+        <label class="stat media-slot" for="stat-input-2" title="Klik atau seret gambar kotak statistik 2">
+          <input type="file" id="stat-input-2" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Statistik Certificates">
+          <div class="slot-placeholder"><strong>4</strong><span>Certificates</span></div>
+          <span class="slot-pill mini">FOTO</span>
+        </label>
+        <label class="stat media-slot" for="stat-input-3" title="Klik atau seret gambar kotak statistik 3">
+          <input type="file" id="stat-input-3" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Statistik Core Stack">
+          <div class="slot-placeholder"><strong>12+</strong><span>Core Stack</span></div>
+          <span class="slot-pill mini">FOTO</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-top">
+        <span class="win-dot" style="background: var(--accent);"></span>
+        <span class="win-dot" style="background: var(--yellow);"></span>
+        <span class="win-dot" style="background: var(--green);"></span>
+        <span class="dash-label">PROFILE DASHBOARD • MUHAMMAD YAHYA</span>
+      </div>
+
+      <div class="dash-body">
+        <label class="face-slot media-slot" for="face-input" title="Klik atau seret foto wajah (rasio 4:5)">
+          <input type="file" id="face-input" accept="image/*" hidden>
+          <img class="slot-img" src="./assets/img/aku2.png" alt="Foto wajah Muhammad Yahya">
+          <div class="slot-placeholder face-placeholder">
+          
+          </div>
+          
+        </label>
+
+        <div class="dash-widgets">
+          <label class="widget w-blue media-slot" for="widget-input-1" title="Sajak Codingan">
+            <input type="file" id="widget-input-1" accept="image/*" hidden>
+            <img class="slot-img" src="" alt="Role Focus">
+            <div class="slot-placeholder">
+              <small style="color: var(--cyan);">ROLE FOCUS</small>
+              <strong>SOC Analyst &amp; DevOps Architecture</strong>
+            </div>
+            <span class="slot-pill mini"></span>
+          </label>
+          <label class="widget w-accent media-slot" for="widget-input-2" title="Klik atau seret gambar kotak Core Stack">
+            <input type="file" id="widget-input-2" accept="image/*" hidden>
+            <img class="slot-img" src="" alt="Core Stack">
+            <div class="slot-placeholder">
+              <small style="color: var(--accent-soft);">CORE STACK</small>
+              <strong style="color: var(--sky);">Django • Laravel • Golang • Docker</strong>
+            </div>
+            <span class="slot-pill mini"></span>
+          </label>
+          <label class="widget media-slot" for="widget-input-3" title="Klik atau seret gambar kotak Availability">
+            <input type="file" id="widget-input-3" accept="image/*" hidden>
+            <img class="slot-img" src="" alt="Availability">
+            <div class="slot-placeholder">
+              <small style="color: var(--green);">AVAILABILITY</small>
+              <strong>Open for Projects &amp; Consulting</strong>
+            </div>
+            <span class="slot-pill mini"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="dash-foot">
+        <div class="mini-bars" aria-hidden="true">
+          <span style="height: 14px; background: var(--blue);"></span>
+          <span style="height: 22px; background: var(--cyan);"></span>
+          <span style="height: 16px; background: var(--blue);"></span>
+          <span style="height: 26px; background: var(--accent);"></span>
+          <span style="height: 19px; background: var(--cyan);"></span>
+          <span style="height: 28px; background: var(--accent);"></span>
+          <span style="height: 17px; background: var(--sky);"></span>
+          <span style="height: 24px; background: var(--blue);"></span>
+        </div>
+        <span class="dash-hint">Sajak Codingan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container">
+    <input class="filter-radio" type="radio" name="work-filter" id="f-all" checked>
+    <input class="filter-radio" type="radio" name="work-filter" id="f-soc-analyst">
+    <input class="filter-radio" type="radio" name="work-filter" id="f-devops">
+    <input class="filter-radio" type="radio" name="work-filter" id="f-fullstack">
+
+    <div class="sec-head">
+      <div>
+        <span>Showcase</span>
+        <h2>Portfolio</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter kategori proyek">
+        <label class="filter-pill" for="f-all">All</label>
+        <label class="filter-pill" for="f-soc-analyst">SOC Analyst</label>
+        <label class="filter-pill" for="f-devops">DevOps</label>
+        <label class="filter-pill" for="f-fullstack">fullstack</label>
+      </div>
+    </div>
+
+    <div class="bento-grid">
+      <article class="shot featured" data-cat="SOC Analyst" data-title="Dashboar MOnitoring SOC Analyst" data-badge="SOC Analyst">
+        <label class="media-slot shot-media" for="proj-input-1" title="Klik atau seret gambar proyek E-Commerce App">
+          <input type="file" id="proj-input-1" accept="image/*" hidden>
+          <img class="slot-img" src="./assets/img/soc.png" alt="Dashboar MOnitoring SOC Analyst">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dashboar MOnitoring SOC Analyst">
+              <defs><linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0077b6"/><stop offset="100%" stop-color="#061829"/></linearGradient></defs>
+              <rect width="400" height="240" fill="url(#p1)"/>
+              <circle cx="309" cy="54" r="68" fill="#ffffff" opacity="0.1"/>
+              <rect x="28" y="30" width="344" height="180" rx="14" fill="#05111d" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.22"/>
+              <rect x="48" y="54" width="112" height="10" rx="5" fill="#F87B1B"/>
+              <rect x="48" y="74" width="70" height="6" rx="3" fill="#ADD8E6" opacity="0.5"/>
+              <rect x="48" y="141" width="44" height="45" rx="6" fill="#38bdf8"/>
+              <rect x="104" y="139" width="44" height="47" rx="6" fill="#F87B1B"/>
+              <rect x="166" y="112" width="184" height="74" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+              <polyline points="182,166 226,138 268,150 330,124" fill="none" stroke="#ADD8E6" stroke-width="3.5" stroke-linecap="round"/>
+            </svg> 
+          </div>
+          <span class="slot-pill"></span>
+        </label>
+        <div class="shot-bar">
+          <h3>Dashboard Monitoring SOC Analyst</h3>
+          <div class="shot-actions">
+            <span class="badge">SOC Analyst</span>
+            <button type="button" class="preview-btn" aria-label="Pratinjau E-Commerce App">Lihat</button>
+          </div>
+        </div>
+      </article>
+      <article class="shot" data-cat="devops" data-title="Corporate Website" data-badge="DevOps">
+        <label class="media-slot shot-media" for="proj-input-2" title="Klik atau seret gambar proyek Corporate Website">
+          <input type="file" id="proj-input-2" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Corporate Website">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corporate Website">
+              <defs><linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c4f6e"/><stop offset="100%" stop-color="#16263b"/></linearGradient></defs>
+              <rect width="400" height="240" fill="url(#p2)"/>
+              <circle cx="298" cy="54" r="68" fill="#ffffff" opacity="0.1"/>
+              <rect x="28" y="30" width="344" height="180" rx="14" fill="#05111d" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.22"/>
+              <rect x="48" y="54" width="112" height="10" rx="5" fill="#F87B1B"/>
+              <rect x="48" y="74" width="70" height="6" rx="3" fill="#ADD8E6" opacity="0.5"/>
+              <rect x="48" y="124" width="44" height="62" rx="6" fill="#38bdf8"/>
+              <rect x="104" y="116" width="44" height="70" rx="6" fill="#F87B1B"/>
+              <rect x="166" y="112" width="184" height="74" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+              <polyline points="182,166 226,138 268,150 330,124" fill="none" stroke="#ADD8E6" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="slot-pill"></span>
+        </label>
+        <div class="shot-bar">
+          <h3>Corporate Website</h3>
+          <div class="shot-actions">
+            <span class="badge">DevOps</span>
+            <button type="button" class="preview-btn" aria-label="Pratinjau Corporate Website">Lihat</button>
+          </div>
+        </div>
+      </article>
+      <article class="shot" data-cat="fullstack" data-title="API Gateway Suite" data-badge="fullstack">
+        <label class="media-slot shot-media" for="proj-input-3" title="Klik atau seret gambar proyek API Gateway Suite">
+          <input type="file" id="proj-input-3" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="API Gateway Suite">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="API Gateway Suite">
+              <defs><linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c75a0a"/><stop offset="100%" stop-color="#191c36"/></linearGradient></defs>
+              <rect width="400" height="240" fill="url(#p3)"/>
+              <circle cx="287" cy="54" r="68" fill="#ffffff" opacity="0.1"/>
+              <rect x="28" y="30" width="344" height="180" rx="14" fill="#05111d" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.22"/>
+              <rect x="48" y="54" width="112" height="10" rx="5" fill="#F87B1B"/>
+              <rect x="48" y="74" width="70" height="6" rx="3" fill="#ADD8E6" opacity="0.5"/>
+              <rect x="48" y="151" width="44" height="35" rx="6" fill="#38bdf8"/>
+              <rect x="104" y="141" width="44" height="45" rx="6" fill="#F87B1B"/>
+              <rect x="166" y="112" width="184" height="74" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+              <polyline points="182,166 226,138 268,150 330,124" fill="none" stroke="#ADD8E6" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="slot-pill"></span>
+        </label>
+        <div class="shot-bar">
+          <h3>API Gateway Suite</h3>
+          <div class="shot-actions">
+            <span class="badge">fullstack</span>
+            <button type="button" class="preview-btn" aria-label="Pratinjau API Gateway Suite">Lihat</button>
+          </div>
+        </div>
+      </article>
+      <article class="shot" data-cat="SOC Analyst" data-title="Inventory Engine" data-badge="SOC Analyst">
+        <label class="media-slot shot-media" for="proj-input-4" title="Klik atau seret gambar proyek Inventory Engine">
+          <input type="file" id="proj-input-4" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Inventory Engine">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inventory Engine">
+              <defs><linearGradient id="p4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#006494"/><stop offset="100%" stop-color="#0a2239"/></linearGradient></defs>
+              <rect width="400" height="240" fill="url(#p4)"/>
+              <circle cx="276" cy="54" r="68" fill="#ffffff" opacity="0.1"/>
+              <rect x="28" y="30" width="344" height="180" rx="14" fill="#05111d" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.22"/>
+              <rect x="48" y="54" width="112" height="10" rx="5" fill="#F87B1B"/>
+              <rect x="48" y="74" width="70" height="6" rx="3" fill="#ADD8E6" opacity="0.5"/>
+              <rect x="48" y="134" width="44" height="52" rx="6" fill="#38bdf8"/>
+              <rect x="104" y="118" width="44" height="68" rx="6" fill="#F87B1B"/>
+              <rect x="166" y="112" width="184" height="74" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+              <polyline points="182,166 226,138 268,150 330,124" fill="none" stroke="#ADD8E6" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="slot-pill"></span>
+        </label>
+        <div class="shot-bar">
+          <h3>Inventory Engine</h3>
+          <div class="shot-actions">
+            <span class="badge">SOC Analyst</span>
+            <button type="button" class="preview-btn" aria-label="Pratinjau Inventory Engine">Lihat</button>
+          </div>
+        </div>
+      </article>
+      <article class="shot" data-cat="devops" data-title="Cloud Monitor" data-badge="DevOps">
+        <label class="media-slot shot-media" for="proj-input-5" title="Klik atau seret gambar proyek Cloud Monitor">
+          <input type="file" id="proj-input-5" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Cloud Monitor">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cloud Monitor">
+              <defs><linearGradient id="p5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#145374"/><stop offset="100%" stop-color="#081c2e"/></linearGradient></defs>
+              <rect width="400" height="240" fill="url(#p5)"/>
+              <circle cx="265" cy="54" r="68" fill="#ffffff" opacity="0.1"/>
+              <rect x="28" y="30" width="344" height="180" rx="14" fill="#05111d" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.22"/>
+              <rect x="48" y="54" width="112" height="10" rx="5" fill="#F87B1B"/>
+              <rect x="48" y="74" width="70" height="6" rx="3" fill="#ADD8E6" opacity="0.5"/>
+              <rect x="48" y="117" width="44" height="69" rx="6" fill="#38bdf8"/>
+              <rect x="104" y="143" width="44" height="43" rx="6" fill="#F87B1B"/>
+              <rect x="166" y="112" width="184" height="74" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+              <polyline points="182,166 226,138 268,150 330,124" fill="none" stroke="#ADD8E6" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="slot-pill"></span>
+        </label>
+        <div class="shot-bar">
+          <h3>Cloud Monitor</h3>
+          <div class="shot-actions">
+            <span class="badge">DevOps</span>
+            <button type="button" class="preview-btn" aria-label="Pratinjau Cloud Monitor">Lihat</button>
+          </div>
+        </div>
+      </article>
+      <article class="shot" data-cat="fullstack" data-title="Mobile UI Kit" data-badge="fullstack">
+        <label class="media-slot shot-media" for="proj-input-6" title="Klik atau seret gambar proyek Mobile UI Kit">
+          <input type="file" id="proj-input-6" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Mobile UI Kit">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mobile UI Kit">
+              <defs><linearGradient id="p6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d9640b"/><stop offset="100%" stop-color="#14263b"/></linearGradient></defs>
+              <rect width="400" height="240" fill="url(#p6)"/>
+              <circle cx="254" cy="54" r="68" fill="#ffffff" opacity="0.1"/>
+              <rect x="28" y="30" width="344" height="180" rx="14" fill="#05111d" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.22"/>
+              <rect x="48" y="54" width="112" height="10" rx="5" fill="#F87B1B"/>
+              <rect x="48" y="74" width="70" height="6" rx="3" fill="#ADD8E6" opacity="0.5"/>
+              <rect x="48" y="144" width="44" height="42" rx="6" fill="#38bdf8"/>
+              <rect x="104" y="120" width="44" height="66" rx="6" fill="#F87B1B"/>
+              <rect x="166" y="112" width="184" height="74" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+              <polyline points="182,166 226,138 268,150 330,124" fill="none" stroke="#ADD8E6" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="slot-pill"></span>
+        </label>
+        <div class="shot-bar">
+          <h3>Mobile UI Kit</h3>
+          <div class="shot-actions">
+            <span class="badge">fullstack</span>
+            <button type="button" class="preview-btn" aria-label="Pratinjau Mobile UI Kit">Lihat</button>
+          </div>
+        </div>
+      </article>
+      <article class="shot" data-cat="SOC Analyst" data-title="Billing Service" data-badge="SOC Analyst">
+        <label class="media-slot shot-media" for="proj-input-7" title="Klik atau seret gambar proyek Billing Service">
+          <input type="file" id="proj-input-7" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Billing Service">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Billing Service">
+              <defs><linearGradient id="p7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#005b8e"/><stop offset="100%" stop-color="#091e33"/></linearGradient></defs>
+              <rect width="400" height="240" fill="url(#p7)"/>
+              <circle cx="243" cy="54" r="68" fill="#ffffff" opacity="0.1"/>
+              <rect x="28" y="30" width="344" height="180" rx="14" fill="#05111d" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.22"/>
+              <rect x="48" y="54" width="112" height="10" rx="5" fill="#F87B1B"/>
+              <rect x="48" y="74" width="70" height="6" rx="3" fill="#ADD8E6" opacity="0.5"/>
+              <rect x="48" y="127" width="44" height="59" rx="6" fill="#38bdf8"/>
+              <rect x="104" y="145" width="44" height="41" rx="6" fill="#F87B1B"/>
+              <rect x="166" y="112" width="184" height="74" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+              <polyline points="182,166 226,138 268,150 330,124" fill="none" stroke="#ADD8E6" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="slot-pill"></span>
+        </label>
+        <div class="shot-bar">
+          <h3>Billing Service</h3>
+          <div class="shot-actions">
+            <span class="badge">SOC Analyst</span>
+            <button type="button" class="preview-btn" aria-label="Pratinjau Billing Service">Lihat</button>
+          </div>
+        </div>
+      </article>
+      <article class="shot featured" data-cat="devops" data-title="CI/CD Pipeline" data-badge="DevOps">
+        <label class="media-slot shot-media" for="proj-input-8" title="Klik atau seret gambar proyek CI/CD Pipeline">
+          <input type="file" id="proj-input-8" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="CI/CD Pipeline">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CI/CD Pipeline">
+              <defs><linearGradient id="p8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f4c75"/><stop offset="100%" stop-color="#121f2e"/></linearGradient></defs>
+              <rect width="400" height="240" fill="url(#p8)"/>
+              <circle cx="232" cy="54" r="68" fill="#ffffff" opacity="0.1"/>
+              <rect x="28" y="30" width="344" height="180" rx="14" fill="#05111d" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.22"/>
+              <rect x="48" y="54" width="112" height="10" rx="5" fill="#F87B1B"/>
+              <rect x="48" y="74" width="70" height="6" rx="3" fill="#ADD8E6" opacity="0.5"/>
+              <rect x="48" y="154" width="44" height="32" rx="6" fill="#38bdf8"/>
+              <rect x="104" y="122" width="44" height="64" rx="6" fill="#F87B1B"/>
+              <rect x="166" y="112" width="184" height="74" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+              <polyline points="182,166 226,138 268,150 330,124" fill="none" stroke="#ADD8E6" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="slot-pill"></span>
+        </label>
+        <div class="shot-bar">
+          <h3>CI/CD Pipeline</h3>
+          <div class="shot-actions">
+            <span class="badge">DevOps</span>
+            <button type="button" class="preview-btn" aria-label="Pratinjau CI/CD Pipeline">Lihat</button>
+          </div>
+        </div>
+      </article>
+      <article class="shot" data-cat="fullstack" data-title="Social Media Graphics" data-badge="fullstack">
+        <label class="media-slot shot-media" for="proj-input-9" title="Klik atau seret gambar proyek Social Media Graphics">
+          <input type="file" id="proj-input-9" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Social Media Graphics">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Social Media Graphics">
+              <defs><linearGradient id="p9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F87B1B"/><stop offset="100%" stop-color="#005b8e"/></linearGradient></defs>
+              <rect width="400" height="240" fill="url(#p9)"/>
+              <circle cx="221" cy="54" r="68" fill="#ffffff" opacity="0.1"/>
+              <rect x="28" y="30" width="344" height="180" rx="14" fill="#05111d" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.22"/>
+              <rect x="48" y="54" width="112" height="10" rx="5" fill="#F87B1B"/>
+              <rect x="48" y="74" width="70" height="6" rx="3" fill="#ADD8E6" opacity="0.5"/>
+              <rect x="48" y="137" width="44" height="49" rx="6" fill="#38bdf8"/>
+              <rect x="104" y="147" width="44" height="39" rx="6" fill="#F87B1B"/>
+              <rect x="166" y="112" width="184" height="74" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+              <polyline points="182,166 226,138 268,150 330,124" fill="none" stroke="#ADD8E6" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="slot-pill"></span>
+        </label>
+        <div class="shot-bar">
+          <h3>Social Media Graphics</h3>
+          <div class="shot-actions">
+            <span class="badge">fullstack</span>
+            <button type="button" class="preview-btn" aria-label="Pratinjau Social Media Graphics">Lihat</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span>Engine</span>
+        <h2>Stack</h2>
+      </div>
+    </div>
+    <div class="stack-grid">
+      <label class="stack-tile media-slot" for="stack-input-dj" title="Klik atau seret ikon Django">
+        <input type="file" id="stack-input-dj" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Django">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">DJ</div>
+          <span>Django</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile hot media-slot" for="stack-input-lv" title="Klik atau seret ikon Laravel">
+        <input type="file" id="stack-input-lv" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Laravel">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">LV</div>
+          <span>Laravel</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile media-slot" for="stack-input-go" title="Klik atau seret ikon Golang">
+        <input type="file" id="stack-input-go" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Golang">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">GO</div>
+          <span>Golang</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile media-slot" for="stack-input-py" title="Klik atau seret ikon Python">
+        <input type="file" id="stack-input-py" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Python">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">PY</div>
+          <span>Python</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile media-slot" for="stack-input-js" title="Klik atau seret ikon Node.js">
+        <input type="file" id="stack-input-js" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Node.js">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">JS</div>
+          <span>Node.js</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile hot media-slot" for="stack-input-rn" title="Klik atau seret ikon React Native">
+        <input type="file" id="stack-input-rn" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="React Native">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">RN</div>
+          <span>React Native</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile media-slot" for="stack-input-rc" title="Klik atau seret ikon React">
+        <input type="file" id="stack-input-rc" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="React">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">RC</div>
+          <span>React</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile media-slot" for="stack-input-db" title="Klik atau seret ikon SQL">
+        <input type="file" id="stack-input-db" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="SQL">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">DB</div>
+          <span>SQL</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile media-slot" for="stack-input-mg" title="Klik atau seret ikon MongoDB">
+        <input type="file" id="stack-input-mg" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="MongoDB">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">MG</div>
+          <span>MongoDB</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile hot media-slot" for="stack-input-dk" title="Klik atau seret ikon Docker">
+        <input type="file" id="stack-input-dk" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Docker">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">DK</div>
+          <span>Docker</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile hot media-slot" for="stack-input-aw" title="Klik atau seret ikon AWS">
+        <input type="file" id="stack-input-aw" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="AWS">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">AW</div>
+          <span>AWS</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+      <label class="stack-tile media-slot" for="stack-input-gt" title="Klik atau seret ikon Git">
+        <input type="file" id="stack-input-gt" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Git">
+        <div class="slot-placeholder stack-ph">
+          <div class="stack-dot">GT</div>
+          <span>Git</span>
+        </div>
+        <span class="slot-pill mini">FOTO</span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span>Verified</span>
+        <h2>Certificates</h2>
+      </div>
+    </div>
+    <div class="cert-grid">
+      <article class="cert">
+        <label class="media-slot cert-media" for="cert-input-0" title="Klik atau seret gambar sertifikat Python Programming Fundamentals">
+          <input type="file" id="cert-input-0" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Python Programming Fundamentals">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Python Programming Fundamentals">
+              <defs><linearGradient id="c0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0077b6"/><stop offset="100%" stop-color="#F87B1B"/></linearGradient></defs>
+              <rect width="320" height="200" fill="url(#c0)"/>
+              <rect x="24" y="22" width="272" height="156" rx="12" fill="#05111d" fill-opacity="0.72" stroke="#ADD8E6" stroke-opacity="0.34"/>
+              <circle cx="160" cy="84" r="24" fill="#F87B1B"/>
+              <path d="M150 84l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="92" y="128" width="136" height="8" rx="4" fill="#ADD8E6" opacity="0.72"/>
+              <rect x="118" y="144" width="84" height="6" rx="3" fill="#F87B1B" opacity="0.82"/>
+            </svg>
+          </div>
+          <span class="slot-pill">DROP SERTIFIKAT</span>
+        </label>
+        <div class="cert-meta"><h3>Python Programming Fundamentals</h3><small>Jan 2024 • PY2024-001</small></div>
+      </article>
+      <article class="cert">
+        <label class="media-slot cert-media" for="cert-input-1" title="Klik atau seret gambar sertifikat Full Stack Web Development">
+          <input type="file" id="cert-input-1" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Full Stack Web Development">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full Stack Web Development">
+              <defs><linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b4f6c"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+              <rect width="320" height="200" fill="url(#c1)"/>
+              <rect x="24" y="22" width="272" height="156" rx="12" fill="#05111d" fill-opacity="0.72" stroke="#ADD8E6" stroke-opacity="0.34"/>
+              <circle cx="160" cy="84" r="24" fill="#F87B1B"/>
+              <path d="M150 84l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="92" y="128" width="136" height="8" rx="4" fill="#ADD8E6" opacity="0.72"/>
+              <rect x="118" y="144" width="84" height="6" rx="3" fill="#F87B1B" opacity="0.82"/>
+            </svg>
+          </div>
+          <span class="slot-pill">DROP SERTIFIKAT</span>
+        </label>
+        <div class="cert-meta"><h3>Full Stack Web Development</h3><small>Mar 2024 • FS2024-002</small></div>
+      </article>
+      <article class="cert">
+        <label class="media-slot cert-media" for="cert-input-2" title="Klik atau seret gambar sertifikat Artificial Intelligence Fundamentals">
+          <input type="file" id="cert-input-2" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Artificial Intelligence Fundamentals">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Artificial Intelligence Fundamentals">
+              <defs><linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#133c55"/><stop offset="100%" stop-color="#F87B1B"/></linearGradient></defs>
+              <rect width="320" height="200" fill="url(#c2)"/>
+              <rect x="24" y="22" width="272" height="156" rx="12" fill="#05111d" fill-opacity="0.72" stroke="#ADD8E6" stroke-opacity="0.34"/>
+              <circle cx="160" cy="84" r="24" fill="#F87B1B"/>
+              <path d="M150 84l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="92" y="128" width="136" height="8" rx="4" fill="#ADD8E6" opacity="0.72"/>
+              <rect x="118" y="144" width="84" height="6" rx="3" fill="#F87B1B" opacity="0.82"/>
+            </svg>
+          </div>
+          <span class="slot-pill">DROP SERTIFIKAT</span>
+        </label>
+        <div class="cert-meta"><h3>Artificial Intelligence Fundamentals</h3><small>May 2024 • AI2024-003</small></div>
+      </article>
+      <article class="cert">
+        <label class="media-slot cert-media" for="cert-input-3" title="Klik atau seret gambar sertifikat Cloud Computing Essentials">
+          <input type="file" id="cert-input-3" accept="image/*" hidden>
+          <img class="slot-img" src="" alt="Cloud Computing Essentials">
+          <div class="slot-placeholder">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cloud Computing Essentials">
+              <defs><linearGradient id="c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#005b8e"/><stop offset="100%" stop-color="#ADD8E6"/></linearGradient></defs>
+              <rect width="320" height="200" fill="url(#c3)"/>
+              <rect x="24" y="22" width="272" height="156" rx="12" fill="#05111d" fill-opacity="0.72" stroke="#ADD8E6" stroke-opacity="0.34"/>
+              <circle cx="160" cy="84" r="24" fill="#F87B1B"/>
+              <path d="M150 84l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="92" y="128" width="136" height="8" rx="4" fill="#ADD8E6" opacity="0.72"/>
+              <rect x="118" y="144" width="84" height="6" rx="3" fill="#F87B1B" opacity="0.82"/>
+            </svg>
+          </div>
+          <span class="slot-pill">DROP SERTIFIKAT</span>
+        </label>
+        <div class="cert-meta"><h3>Cloud Computing Essentials</h3><small>Jul 2024 • CC2024-004</small></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing-hidden">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span>Private Link</span>
+        <h2>Pricing</h2>
+      </div>
+    </div>
+    <div class="price-grid">
+      <label class="price-box media-slot" for="price-input-1" title="Klik atau seret gambar paket SOC Analyst">
+        <input type="file" id="price-input-1" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Paket SOC Analyst">
+        <div class="slot-placeholder">
+          <h3>SOC Analyst</h3>
+          <div class="price-row"><span>Basic</span><strong>Rp 5 Jt</strong></div>
+          <div class="price-row"><span>Medium</span><strong>Rp 15 Jt</strong></div>
+          <div class="price-row"><span>Complex</span><strong>Rp 30 Jt+</strong></div>
+        </div>
+        <span class="slot-pill mini"></span>
+      </label>
+      <label class="price-box media-slot" for="price-input-2" title="Klik atau seret gambar paket React Native">
+        <input type="file" id="price-input-2" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Paket React Native">
+        <div class="slot-placeholder">
+          <h3>React Native</h3>
+          <div class="price-row"><span>Starter</span><strong>Rp 1,5 Jt</strong></div>
+          <div class="price-row"><span>Medium</span><strong>Rp 12 Jt</strong></div>
+          <div class="price-row"><span>Complex</span><strong>Rp 25 Jt+</strong></div>
+        </div>
+        <span class="slot-pill mini"></span>
+      </label>
+      <label class="price-box media-slot" for="price-input-3" title="Klik atau seret gambar paket Full-Stack">
+        <input type="file" id="price-input-3" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Paket Full-Stack">
+        <div class="slot-placeholder">
+          <h3>Full-Stack</h3>
+          <div class="price-row"><span>Basic</span><strong>Rp 18 Jt</strong></div>
+          <div class="price-row"><span>Medium</span><strong>Rp 35 Jt</strong></div>
+          <div class="price-row"><span>Complex</span><strong>Rp 60 Jt+</strong></div>
+        </div>
+        <span class="slot-pill mini"></span>
+      </label>
+      <label class="price-box media-slot" for="price-input-4" title="Klik atau seret gambar paket DevOps">
+        <input type="file" id="price-input-4" accept="image/*" hidden>
+        <img class="slot-img" src="" alt="Paket DevOps">
+        <div class="slot-placeholder">
+          <h3>DevOps</h3>
+          <div class="price-row"><span>Basic</span><strong>Rp 1 Jt</strong></div>
+          <div class="price-row"><span>Medium</span><strong>Rp 3 Jt</strong></div>
+          <div class="price-row"><span>Complex</span><strong>Rp 7 Jt+</strong></div>
+        </div>
+        <span class="slot-pill mini"></span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-card">
+      <div>
+        <h2>Let’s Build</h2>
+        <div class="contact-line">sajakcodingan@gmail.com &nbsp;•&nbsp; +62 851 8464 7793</div>
+      </div>
+      <div class="cta-row" style="margin-bottom:0;">
+        <a href="mailto:sajakcodingan@gmail.com" class="btn btn-accent">Email</a>
+        <a href="https://wa.me/6285184647793" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  &copy; 2026 Muhammad Yahya
+</footer>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Pratinjau karya">
+  <div class="modal-card">
+    <div id="modal-art"></div>
+    <div class="modal-foot">
+      <div>
+        <strong id="modal-title" style="display:block;font-size:1rem;"></strong>
+        <span id="modal-tag" class="badge" style="margin-top:4px;display:inline-block;"></span>
+      </div>
+      <button type="button" id="modal-close" class="btn btn-ghost">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll(".media-slot").forEach((slot) => {
+    const input = slot.querySelector('input[type="file"]');
+    const img = slot.querySelector(".slot-img");
+    if (!input || !img) return;
+
+    const applyFile = (file) => {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        img.src = reader.result;
+        slot.classList.add("has-photo");
+      };
+      reader.readAsDataURL(file);
+    };
+
+    if (img.getAttribute("src")) {
+      slot.classList.add("has-photo");
+    }
+
+    input.addEventListener("change", (e) => applyFile(e.target.files[0]));
+    slot.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      slot.classList.add("dragover");
+    });
+    slot.addEventListener("dragleave", () => slot.classList.remove("dragover"));
+    slot.addEventListener("drop", (e) => {
+      e.preventDefault();
+      slot.classList.remove("dragover");
+      applyFile(e.dataTransfer.files[0]);
+    });
+  });
+
+  const modal = document.getElementById("modal");
+  const modalArt = document.getElementById("modal-art");
+  const modalTitle = document.getElementById("modal-title");
+  const modalTag = document.getElementById("modal-tag");
+
+  document.querySelectorAll(".shot .preview-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".shot");
+      const slot = card.querySelector(".media-slot");
+      modalArt.innerHTML = "";
+      if (slot.classList.contains("has-photo")) {
+        const photo = document.createElement("img");
+        photo.src = slot.querySelector(".slot-img").src;
+        photo.alt = card.dataset.title;
+        modalArt.appendChild(photo);
+      } else {
+        modalArt.appendChild(card.querySelector("svg").cloneNode(true));
+      }
+      modalTitle.textContent = card.dataset.title;
+      modalTag.textContent = card.dataset.badge;
+      modal.classList.add("open");
+    });
+  });
+
+  document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+</script>
+</body>
+</html>

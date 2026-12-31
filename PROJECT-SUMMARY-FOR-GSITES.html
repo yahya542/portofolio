@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Project Summary - Muhammad Yahya</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; color: #333; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1, h2, h3 { color: #0077b6; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background-color: #f8f9fa; }
+    .badge { display: inline-block; padding: 3px 8px; background: #e9ecef; border-radius: 4px; font-size: 0.85em; margin-left: 5px; }
+    .section { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+    code { background: #f4f4f4; padding: 2px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Portfolio Project Summary</h1>
+  <p><strong>Muhammad Yahya</strong> - Full Stack Engineer / Backend & DevOps Engineer</p>
+  <p>Template: Kelly (BootstrapMade.com) | Updated: Aug 07 2024 | Bootstrap v5.3.3</p>
+
+  <div class="section">
+    <h2>1. Pages & Navigation</h2>
+    <table>
+      <tr><th>Page</th><th>Path</th><th>Primary Content</th></tr>
+      <tr><td>Home (index)</td><td>index.html</td><td>Hero with typing effect, welcome message, CTA buttons, social icons, scroll-indicator</td></tr>
+      <tr><td>About</td><td>about.html</td><td>Profile image, bio, contact info, resume/download CTA, skill/info cards</td></tr>
+      <tr><td>Resume</td><td>resume.html</td><td>Profile with 3D rotate effect, work experience (3 entries), skills, education, languages, download PDF</td></tr>
+      <tr><td>Portfolio</td><td>portfolio.html</td><td>Isotope masonry layout with filters (Backend/DevOps/Frontend). Dynamic items from project-data.js</td></tr>
+      <tr><td>Portfolio Details</td><td>portfolio-details.html</td><td>Swiper image carousel, project info panel, description</td></tr>
+      <tr><td>Certificates/Services</td><td>services.html</td><td>Certificate cards (Python, Full-Stack Web Dev, AI, Cloud) with meta, skills-badge tags grid</td></tr>
+      <tr><td>Pricing</td><td>pricing.html</td><td>Tiered pricing cards (Backend, Mobile/React Native, Full-Stack, DevOps) with Popular badges, Rp prices</td></tr>
+      <tr><td>Contact</td><td>contact.html</td><td>Contact card with location/phone/email, social icons, PHP-email-form with validate.js</td></tr>
+      <tr><td>Starter Page</td><td>starter-page.html</td><td>Blank starter section for custom pages</td></tr>
+      <tr><td>Admin Dashboard</td><td>aku/admin.html</td><td>Auth-required (login→sessionStorage) dashboard to add/edit projects & certificates. GitHub save integration</td></tr>
+      <tr><td>Login</td><td>aku/login.html</td><td>Simple form (username: sajakcodingan, password: password). Success→redirects to admin.html</td></tr>
+    </table>
+    <p><strong>Common header:</strong> Logo (aku.png), navigation (Home, About, Resume, Portfolio, Certificates/Pricing, Contact), dropdown "experience" (cloud&devops, Backend Engineer, mentoring), mobile hamburger toggle, social links (Twitter, Facebook, Instagram, LinkedIn), YouTube channel link.</p>
+    <p><strong>Common footer:</strong> Copyright, social icons, "Designed by BootstrapMade".
+</p>
+  </div>
+
+  <div class="section">
+    <h2>2. Tech Stack & Libraries</h2>
+    <ul>
+      <li>HTML: 11 pages (.html)</li>
+      <li>CSS: assets/css/main.css + Bootstrap 5.3.3 CDN + Bootstrap icon fonts</li>
+      <li>Vendor JS: bootstrap.bundle.min.js, aos.js, noframework.waypoints.js, purecounter_vanilla.js, swiper-bundle.min.js, glightbox.min.js, imagesloaded.pkgd.min.js, isotope.pkgd.min.js, validate.js</li>
+      <li>Google Fonts: Roboto, Poppins, Raleway (preconnect + stylesheet)</li>
+      <li>Custom JS: assets/js/main.js (toggleScrolled, mobile nav, preloader, scroll-top, AOS init, PureCounter, Swiper init, GLightbox, isotope layout, custom animations, mobile enhancements, touch interactions, performance)</li>
+      <li>project-data.js: window.projectData with portfolio array (9 items) and certificates array (4 items)</li>
+    </ul>
+    <p><strong>Key plugins:</strong> AOS (animate-on-scroll), PureCounter, Swiper (carousels/grids), Isotope (masonry+filters), GLightbox (lightbox preview), Waypoint (progress-bar animation), php-email-form validate.</p>
+  </div>
+
+  <div class="section">
+    <h2>3. Data Source (project-data.js)</h2>
+    <pre><code>window.projectData = {
+  portfolio: [
+    {id:1, title:"E-Commerce App", category:"filter-app", image:"assets/img/masonry-portfolio/masonry-portfolio-1.jpg", description:"A full-featured online shopping app with payment integration"},
+    {id:2, title:"Corporate Website", category:"filter-product", image:"...masonry-portfolio-2.jpg", description:"Modern corporate website with responsive design and CMS integration"},
+    {id:3, title:"Brand Identity", category:"filter-branding", image:"...masonry-portfolio-3.jpg", description:"Complete brand identity package including logo and marketing materials"},
+    {id:4, title:"Task Management App", category:"filter-app", image:"...masonry-portfolio-4.jpg", description:"Productivity app for teams with real-time collaboration"},
+    {id:5, title:"Restaurant Website", category:"filter-product", image:"...masonry-portfolio-5.jpg", description:"Interactive restaurant website with online ordering system"},
+    {id:6, title:"Mobile App UI", category:"filter-branding", image:"...masonry-portfolio-6.jpg", description:"UI design for a fitness tracking mobile application"},
+    {id:7, title:"Finance Dashboard", category:"filter-app", image:"...masonry-portfolio-7.jpg", description:"Data visualization dashboard for financial analytics"},
+    {id:8, title:"E-Learning Platform", category:"filter-product", image:"...masonry-portfolio-8.jpg", description:"Comprehensive online learning platform with course management"},
+    {id:9, title:"Social Media Graphics", category:"filter-branding", image:"...masonry-portfolio-9.jpg", description:"Collection of social media graphics and promotional materials"}
+  ],
+  certificates: [
+    {id:1, title:"Python Programming Fundamentals", description:"Foundational Python programming concepts including data structures, algorithms, and OOP.", date:"Jan 2024", credentialId:"PY2024-001", image:"assets/img/sertifikat/py.png"},
+    {id:2, title:"Full Stack Web Development", description:"Frontend and backend technologies including HTML, CSS, JavaScript, Node.js, and database management.", date:"Mar 2024", credentialId:"FS2024-002", image:"..."},
+    {id:3, title:"Artificial Intelligence Fundamentals", description:"Machine learning concepts, neural networks, and practical AI implementation using Python frameworks.", date:"May 2024", credentialId:"AI2024-003", image:"..."},
+    {id:4, title:"Cloud Computing Essentials", description:"Cloud infrastructure, deployment strategies, and scalable application architecture on major cloud platforms.", date:"Jul 2024", credentialId:"CC2024-004", image:"..."}
+  ]
+};</code></pre>
+    <p><strong>Portfolio page:</strong> On DOMContentLoaded, clears .isotope-container and rebuilds items from projectData.portfolio. Each item gets category badge (App/Website/Design), image, title, description, preview (glightbox) and details links.</p>
+    <p><strong>Services page:</strong> Clears .row.gy-4 and injects certificate cards from projectData.certificates. Each card shows image, title, description, meta (date+credentialID), and "View Certificate" link.</p>
+  </div>
+
+  <div class="section">
+    <h2>4. Per-Page Features</h2>
+
+    <h3>index.html</h3>
+    <ul>
+      <li>Typing effect: cycles through 4 phrases in .typing-text element</li>
+      <li>Hero background: fixed dark.jpg, background-blend-mode:overlay, animated float keyframe</li>
+      <li>AOS (data-aos="fade-up") with custom per-page delays</li>
+      <li>Custom CSS overrides: #header transparent, #nav-menu white, hero position:fixed, hero-content blur, button styles, mobile queries down to 400px</li>
+    </ul>
+
+    <h3>about.html</h3>
+    <ul>
+      <li>Background image ok.jpg with rgba(255,255,255,0.3) card overlay</li>
+      <li>Profile image fotoku.png with hover-scale effect</li>
+      <li>Info cards with left-accent bar (#F87B1B → #0077b6)</li>
+      <li>Mobile queries down to 320px</li>
+    </ul>
+
+    <h3>resume.html</h3>
+    <ul>
+      <li>Profile section with 3D rotate on hover (rotateX(10deg) rotateY(-10deg))</li>
+      <li>Profile picture with radial-gradient :before pseudo-element</li>
+      <li>Work experience cards (3 entries) with period badges (Present, April 2025-Present)</li>
+      <li>Skills grid: Backend & Frameworks, Database, Frontend/Mobile, DevOps & Infrastructure (skill-tags with hover color change)</li>
+      <li>Education & Languages sections</li>
+      <li>Download-resume pulse animation</li>
+      <li>Mobile queries down to 320px; ≤576px skills grid becomes 1-column</li>
+    </ul>
+
+    <h3>portfolio.html</h3>
+    <ul>
+      <li>Isotope masonry layout</li>
+      <li>Filter pills: All, Backend, DevOps, Frontend (map to filter-app, filter-product, filter-branding)</li>
+      <li>Dynamic population from projectData.portfolio</li>
+      <li>Each item: category badge, image (height 300px), title, description, two action links:
+        <ul>
+          <li>Preview (glightbox lightbox, data-gallery set per category)</li>
+          <li>Details (opens portfolio-details.html)</li>
+        </ul>
+      </li>
+      <li>Swiper init for .init-swiper elements</li>
+      <li>GLightbox initialized globally (selector: '.glightbox')</li>
+    </ul>
+
+    <h3>portfolio-details.html</h3>
+    <ul>
+      <li>Swiper image carousel (4 slides: app-1.jpg, product-1.jpg, branding-1.jpg, books-1.jpg) with pagination, autoplay (5s delay)</li>
+      <li>Right panel: project info (category=Web design, client=ASU Company, date=01 Mar 2020, URL=www.example.com), description text</li>
+    </ul>
+
+    <h3>services.html (Certificates)</h3>
+    <ul>
+      <li>4 certificate cards in 2-row grid (col-lg-6). Each: certificate image (py.png), title, description, meta (date+credentialID), "View Certificate" button</li>
+      <li>Below grid: skills-badge tags grid (16 tags: HTML5, CSS3, JavaScript, Python, PHP, React, Node.js, SQL, MongoDB, Git, AWS, Docker, WordPress, UI/UX Design, Responsive Design)</li>
+      <li>JS on load: clears .row.gy-4 and rebuilds cards from projectData.certificates</li>
+    </ul>
+
+    <h3>pricing.html</h3>
+    <ul>
+      <li>Four service categories with tiered pricing (Basic/Medium/Complex)</li>
+      <li>1. Backend Development: Basic Rp 5M, Medium Rp 15M, Complex Rp 30M+</li>
+      <li>2. Frontend Mobile (React Native): Starter Rp 1.5M, Medium Rp 12M, Complex Rp 25M+</li>
+      <li>3. Full Stack Development: Basic Rp 18M, Medium Rp 35M, Complex Rp 60M+</li>
+      <li>4. System Administration & DevOps: Basic Rp 1M, Medium Rp 3M, Complex Rp 7M+</li>
+      <li>Each tier lists features as <li> bullet points</li>
+      <li>"Popular" cards get yellow-red rotated badge (popular-badge class)</li>
+      <li>Notes section at bottom (budget disclaimer, troubleshooting expertise)</li>
+      <li>Mobile queries down to 320px</li>
+    </ul>
+
+    <h3>contact.html</h3>
+    <ul>
+      <li>Left column: contact card with icon+text for location (+62 851 8464 7793), email (sajakcodingan@gmail.com), social icons (GitHub, LinkedIn, Twitter, Instagram, YouTube)</li>
+      <li>Right column: PHP-email-form (validate.js) with fields: name, email, subject, message + send button</li>
+      <li>Form validation: success shows "sent-message", error shows "error-message"</li>
+      <li>Map container placeholder (empty div; no actual map embed in static version)</li>
+      <li>Mobile media queries</li>
+    </ul>
+
+    <h3>starter-page.html</h3>
+    <ul>
+      <li>Minimal blank starter section: "Use this page as a starter for your own custom pages."</li>
+      <li>Same header/footer as other pages</li>
+    </ul>
+
+    <h3>aku/admin.html (protected)</h3>
+    <ul>
+      <li>Authentication: checks sessionStorage.getItem('isLoggedIn') !== 'true' → redirect to login.html</li>
+      <li>Login credentials: username === 'sajakcodingan' && password === 'password'</li>
+      <li>Sidebar navigation to switch between Portfolio, Certificates, Settings sections</li>
+      <li>Add Project form: title, category (filter-app/filter-product/filter-branding), image URL, description. On submit pushes to window.projectData.portfolio and shows alert</li>
+      <li>Add Certificate form: title, description, issue date, credential ID, image URL. Pushes to window.projectData.certificates</li>
+      <li>Download Data button: creates Blob of window.projectData and triggers project-data.js download</li>
+      <li>GitHub Save (saveToGitHub): uses GitHub API (fetch PUT) to update assets/js/project-data.js in repo specified by token+repo name. Requires prior config via Settings section</li>
+      <li>Settings form: saves GitHub token+repo to localStorage (persisted across sessions)</li>
+      <li>All forms use Bootstrap styling; JavaScript lives inline (no separate file)</li>
+    </ul>
+
+    <h3>aku/login.html</h3>
+    <ul>
+      <li>Simple centered login form on gradient background</li>
+      <li>On success: stores sessionStorage.isLoggedIn='true', redirects to admin.html, shows alert</li>
+      <li>On failure: shows error message + shake animation on container (CSS keyframes)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>5. Assets & Media</h2>
+    <table>
+      <tr><th>Category</th><th>Files</th></tr>
+      <tr><td>Background images (bg)</td><td>dark.jpg, abt.png, index.avif, kalahari.jpg, ok.jpg, sakura.java, sungai.jpg</td></tr>
+      <tr><td>Profile/Logo</td><td>aku.png (favicon & logo on all pages), apple-touch-icon.png, logo.png (unused commented)</td></tr>
+      <tr><td>Portfolio thumbnails</td><td>assets/img/masonry-portfolio/ (9 images 1-9). Also assets/img/portfolio/ (studora.png, books-1.jpg, branding-1.jpg, product-1.jpg)</td></tr>
+      <tr><td>Certificates</td><td>assets/img/sertifikat/py.png (used for all 4 certificate cards)</td></tr>
+      <tr><td>Testimonials</td><td>assets/img/testimonials/ (5 images, not fully wired in static version)</td></tr>
+      <tr><td>SVG/Icons</td><td>Bootstrap icon fonts (bootstrap-icons/fonts/) + inline bi-* classes throughout</td></tr>
+      <tr><td>Vendor CSS/JS</td><td>Bootstrap 5, AOS, Swiper, GLightbox, Waypoints, PureCounter, imagesLoaded, Isotope, php-email-form validate</td></tr>
+      <tr><td>SCSS</td><td>None - all custom CSS written in main.css (plain CSS)</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>6. Design System (Color & Typography)</h2>
+    <h3>Root CSS variables (assets/css/main.css:14-34)</h3>
+    <table>
+      <tr><th>Variable</th><th>Value</th><th>Usage</th></tr>
+      <tr><td>--default-font</td><td>"Roboto", system-ui, ...</td><td>Body text</td></tr>
+      <tr><td>--heading-font</td><td>"Raleway", sans-serif</td><td>Headings (h1-h6)</td></tr>
+      <tr><td>--nav-font</td><td>"Poppins", sans-serif</td><td>Navigation links</td></tr>
+      <tr><td>--background-color</td><td>#ADD8E6 (light blue)</td><td>Page background (per-page overrides)</td></tr>
+      <tr><td>--default-color</td><td>#333333</td><td>Body text color</td></tr>
+      <tr><td>--heading-color</td><td>#0077b6</td><td>Headings</td></tr>
+      <tr><td>--accent-color</td><td>#F87B1B (orange)</td><td>Buttons, active states, links</td></tr>
+      <tr><td>--surface-color</td><td>#ADD8E6</td><td>Card/section backgrounds</td></tr>
+      <tr><td>--contrast-color</td><td>#ffffff</td><td>Text on accent</td></tr>
+      <tr><td>--nav-color</td><td>#fff</td><td>Nav background</td></tr>
+      <tr><td>--nav-hover-color</td><td>#F87B1B</td><td>Nav hover</td></tr>
+    </table>
+    <h3>Per-page color overrides (in each page's &lt;style&gt;)</h3>
+    <ul>
+      <li>index.html: hero overlay #F87B1B, welcome msg orange, buttons #0077b6/orange border</li>
+      <li>about.html: header background-color: teal, about section bg image ok.jpg, cards teal/white</li>
+      <li>resume.html: header pink, background sakura.jpg, profile rotate, contact info pink/antiquewhite</li>
+      <li>services.html: certificate cards rgba(255,255,255,0.9), badge gradient #F87B1B→#0077b6</li>
+      <li>pricing.html: service-offers bg #ADD8E6, pricing cards white with #add8e6 border, popular badge yellow/red</li>
+      <li>contact.html: contact card white, icons gradient #F87B1B→#0077b6, form controls #e9ecef, submit button gradient</li>
+      <li>portfolio.html: portfolio filters #0077b6/gradient #F87B1B/white text; portfolio items shadow</li>
+      <li>portfolio-details.html: header black, section black background</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>7. Responsiveness</h2>
+    <table>
+      <tr><th>Width</th><th>Changes</th></tr>
+      <tr><td>≤1200px</td><td>Container max-width 960px→720px; hero h1 3rem→2.5rem; hero p 1.5rem→1.3rem; services cards padding adjustments</td></tr>
+      <tr><td>≤992px</td><td>Container 720px→540px; section padding 60px→50px; hero min-height auto; background-attachment scroll; portfolio item img height 250px→200px→180px→150px progressively</td></tr>
+      <tr><td>≤768px</td><td>Container 540px→100% (full width); hero min-height: 100vh with background-attachment: scroll; hero-content padding 1.5rem 1rem; buttons full-width (width: 100%); social icons margin-left: 0; scroll-indicator font 0.7rem; hero ::before gradient changed</td></tr>
+      <tr><td>≤576px</td><td>Container padding 0 10px; section padding 30px; hero h1 1.8rem→1.6rem→1.6rem; p 1rem→0.9rem→0.9rem; buttons min-height 44px / min-width 44px (touch target)</td></tr>
+      <tr><td>≤400px</td><td>Further reductions: container padding 0 8px; hero h1 1.6rem; p 0.9rem; section-title h2 22px; portfolio img height 150px; service-item padding 20px 10px; icon sizes 50px; font sizes 14px→12px etc.</td></tr>
+    </table>
+    <p>All pages share the same responsive CSS, with per-page overrides inside &lt;style&gt; blocks for specific visual tweaks (e.g., about teal header, resume pink background).</p>
+  </div>
+
+  <div class="section">
+    <h2>8. Scripts & Interactions (main.js)</h2>
+    <table>
+      <tr><th>Feature</th><th>Code Section</th></tr>
+      <tr><td>Toggle "scrolled" class on header when Y > 100</td><td>toggleScrolled() (line 15)</td></tr>
+      <tr><td>Mobile nav toggle (show/hide #navmenu)</td><td>mobileNavToogle() (line 30)</td></tr>
+      <tr><td>Hide mobile nav on hash links</td><td>#navmenu a click handler (line 40)</td></tr>
+      <tr><td>Toggle dropdown sub-menus in nav</td><td>.navmenu .toggle-dropdown click (line 52)</td></tr>
+      <tr><td>Preloader removal on window load</td><td>preloader.remove() (line 66)</td></tr>
+      <tr><td>Scroll-top button (show/hide, smooth scroll)</td><td>toggleScrollTop() + click handler (line 76)</td></tr>
+      <tr><td>AOS initialization</td><td>AOS.init({duration:600, easing:'ease-in-out', once:true, mirror:false}) (line 95)</td></tr>
+      <tr><td>Waypoint progress bars (skills)</td><td>Waypoint handler on .skills-animation elements (line 108)</td></tr>
+      <tr><td>PureCounter</td><td>new PureCounter() (line 125)</td></tr>
+      <tr><td>Swiper init</td><td>Loops .init-swiper, parses .swiper-config JSON, creates new Swiper() (line 130)</td></tr>
+      <tr><td>GLightbox</td><td>GLightbox({selector: '.glightbox'}) (line 149)</td></tr>
+      <tr><td>Isotope layout + filters</td><td>On .isotope-layout, imagesLoaded → new Isotope, filter/pagination UI (line 156)</td></tr>
+      <tr><td>Custom animations</td><td>animateOnScroll(), addHoverEffects(), initTypingEffect(), initParallax() (line 189) – called on window.addEventListener('load', initCustomAnimations) (line 283)</td></tr>
+      <tr><td>Mobile enhancements</td><td>Detect mobile UA, add mobile-device class, lazy-load images, IntersectionObserver for img[data-src], reduce-motion class, orientationchange scroll-to-top (line 288)</td></tr>
+      <tr><td>Touch interactions</td><td>touchstart/touchend feedback (touch-active class), double-tap zoom prevention (line 343)</td></tr>
+      <tr><td>Mobile performance</td><td>IntersectionObserver for lazy images, prefers-reduced-motion class (line 374)</td></tr>
+      <tr><td>Admin panel scripts (aku/admin.html inline)</td><td>Form submit → push to window.projectData.portfolio/.certificates; downloadData() Blob export; saveToGitHub() GitHub API PUT; saveSettings() localStorage; login check (sessionStorage); showSection() toggle visibility</td></tr>
+      <tr><td>Login script (aku/login.html inline)</td><td>On submit: checks username === 'sajakcodingan' && password === 'password'; on success sets sessionStorage.isLoggedIn='true' and redirects to admin.html; on failure triggers CSS shake animation</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>9. Known / Quirky Details</h2>
+    <ul>
+      <li><strong>portfolio.html:</strong> The dynamic script (inline main.js) clears #isotope-container and re-builds items from window.projectData.portfolio. Any hand-coded portfolio items will be overwritten on DOMContentLoaded.</li>
+      <li><strong>Index hero custom CSS:</strong> Inside &lt;style&gt; of index.html overrides many global rules (header transparency, nav colour, hero background blend, button styles). Must keep in sync if global main.css changes.</li>
+      <li><strong>services.html (Certificates):</strong> Uses same window.projectData.certificates data structure but builds certificate cards with image, title, description, meta, and "View Certificate" links. The skills-badge grid below is static (hard-coded list of 16 tags).</li>
+      <li><strong>pricing.html:</strong> Four tier categories (Backend, Mobile, Full-Stack, DevOps) each with Basic/Medium/Complex pricing cards. "Popular" cards get yellow-red rotated badge (popular-badge class). All prices in Indonesian Rupiah (Rp).</li>
+      <li><strong>aku/admin.html:</strong> Requires login (sajakcodingan / password). After login, sessionStorage persists auth flag; closing tab resets it (login required per session). "Save to GitHub" performs real HTTP PUT to GitHub API; fails if token lacks repo scope or repo/path wrong. "Download Data" creates local project-data.js file with current window.projectData pretty-printed.</li>
+      <li><strong>aku/login.html:</strong> Hard-coded credential check. Error message hidden by default, shown only on wrong credentials. Subtle "shake" animation (CSS keyframes) plays on container.</li>
+      <li><strong>Vendor assets:</strong> Bootstrap compiled JS includes all components (carousel, collapse, tooltip, popover, etc.). AOS, Swiper, GLightbox, Isotope, Waypoints, PureCounter loaded as separate minified files. php-email-form validate.js provides client-side validation for contact form; server-side handling needs PHP endpoint (not included).</li>
+      <li><strong>.vscode/settings.json:</strong> Only sets Live Server port to 5501.</li>
+      <li><strong>Readme.txt (project root:</strong> Brief thanks note, template URL, author, license (BootstrapMade.com license). Only text file in root; no package.json or build scripts – site is static HTML/CSS/JS.</li>
+      <li><strong>assets/img/bg/:</strong> Background images used across pages (dark, ok, sakura, etc.). Some as hero backgrounds, others as section backgrounds (resume, pricing).</li>
+      <li><strong>assets/vendor/arms_cache/:</strong> Directory containing Arms trace config files (likely unrelated to portfolio; may be leftover from another tool). Not part of public site.</li>
+      <li><strong>assets/img/masonry-portfolio/:</strong> 9 project thumbnails (1-9) used both as fallback images in static portfolio layout and as sources for dynamic projectData.portfolio entries (each portfolio item's image field references one of these).</li>
+      <li><strong>assets/img/sertifikat/py.png:</strong> Used as certificate image for all 4 certificates; each card shows different title/description but same icon.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>10. File Tree (selected)</h2>
+    <pre>
+/ (root)
+  index.html, about.html, resume.html, portfolio.html,
+  portfolio-details.html, services.html, pricing.html,
+  contact.html, starter-page.html, Readme.txt
+  aku/
+    admin.html, login.html
+  assets/
+    css/ main.css
+    js/ main.js, project-data.js
+    img/ (bg, portfolio, sertifikat, testimonials, profile, logo, favicon)
+    vendor/ (aos, bootstrap, bootstrap-icons, glightbox, imagesloaded,
+             isotope-layout, php-email-form, purecounter, swiper, waypoints)
+  .vscode/ settings.json
+</pre>
+  </div>
+
+  <div class="section">
+    <h2>11. Purpose of this Summary</h2>
+    <p>This HTML file is formatted for <strong>Google Sites</strong> and captures:</p>
+    <ul>
+      <li>Full page map and navigation flow</li>
+      <li>All data structures (projectData.portfolio, projectData.certificates)</li>
+      <li>Design tokens (colors, fonts, breakpoints)</li>
+      <li>JavaScript behavior and third-party library init points</li>
+      <li>Admin/dashboard functionality and auth flow</li>
+      <li>Asset inventory and media references</li>
+      <li>Responsiveness strategy</li>
+      <li>Known caveats (dynamic portfolio container overwrite, per-page CSS overrides, login credentials)</li>
+    </ul>
+    <p>Feel free to copy sections into Google Sites using the embedded HTML feature, or use as a reference when extending, refactoring, or converting the template into a different framework/CMS.</p>
+    <p><em>Generated from the portfolio codebase on 2026-12-31.</em></p>
+  </div>
+</div>
+</body>
+</html>
